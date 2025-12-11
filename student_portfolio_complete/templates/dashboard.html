@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %} Dashboard {% endblock %}
+{% block content %}
+<h2>Hello, {{ current_user.username }}!</h2>
+<p><a href="{{ url_for('public_portfolio', username=current_user.username) }}" target="blank">View My Public Portfolio</a></p>
+<h3>Your Projects</h3>
+<ul>
+{% for p in projects %}
+<li>{{ p.title}} <a href="{{ url_for('edit_project', id=p.id) }}">Edit</a></li>
+{% else %}
+<li>No projects yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

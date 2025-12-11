@@ -1,0 +1,170 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 30px; color: #FFFFFF;">Contact Me</h1>
+
+<div class="content-wrapper" style="display: flex; justify-content: center; padding: 20px 0;"> 
+    
+    <div class="content" style="max-width: 900px; width: 100%; display: flex; flex-direction: column; gap: 30px; padding: 0;">
+
+        <div class="info-map-container" style="padding: 25px; background-color: #2a2a4a; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid #4a4a4a;">
+            
+            <h2 style="color: #FFFFFF; margin-bottom: 20px; border-bottom: 2px solid #4a4a4a; padding-bottom: 10px;">Contact Details</h2>
+            
+            <div class="contact-details" style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; margin-bottom: 25px;">
+                <div style="flex: 1 1 200px; margin-bottom: 10px; display: flex; align-items: flex-start;"><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: #AAAAAA;"></i><strong>Address:</strong> 1, Rizal St. Galicia 3 Mendez, Cavite</div>
+                <div style="flex: 1 1 200px; margin-bottom: 10px; display: flex; align-items: flex-start;"><i class="fas fa-phone" style="margin-right: 10px; color: #AAAAAA;"></i><strong>Contact number:</strong> +6390857485121</div>
+                <div style="flex: 1 1 200px; margin-bottom: 10px; display: flex; align-items: flex-start;"><i class="fas fa-envelope" style="margin-right: 10px; color: #AAAAAA;"></i><strong>Email Address:</strong> rozulcharles@gmail.com</div>
+            </div>
+
+            <hr style="margin: 20px 0; border-color: #4a4a4a;"> 
+            
+            <h2 style="color: #FFFFFF; margin-bottom: 15px;">About Charles Byron D. Rozul</h2>
+            
+            <p style="margin-bottom: 15px; line-height: 1.6; color: #cccccc;">
+                I was born and raised in **Mendez, Cavite province**. My family consists of five members, and I am the youngest sibling. My entire academic journey, from elementary school through senior high school, was completed at **Saint Augustine School – Mendez**.
+            </p>
+            <p style="margin-bottom: 15px; line-height: 1.6; color: #cccccc;">
+                Currently, I am pursuing a **Bachelor of Science in Information Technology** at **Far Eastern University Cavite**.
+            </p>
+            <p style="margin-bottom: 15px; line-height: 1.6; color: #cccccc;">
+                Since childhood, **badminton** has been an important part of my life. It helps me maintain physical fitness, develop discipline, and build leadership skills, which are useful both in competitive events and team settings.
+            </p>
+            <p style="margin-bottom: 0; line-height: 1.6; color: #cccccc;">
+                In my leisure time, I enjoy playing **Mobile Legends** with friends, which improves my strategic thinking. I also enjoy **cooking**, experimenting with recipes to nurture my creativity.
+            </p>
+
+            <hr style="margin: 30px 0 20px 0; border-color: #4a4a4a;">
+            
+            <div class="map-container">
+                <div class="map-label" style="text-align: center; font-weight: bold; margin-bottom: 10px; color: #AAAAAA;">BYRON'S HOME IS LOCATED HERE</div>
+                <iframe src="https://maps.google.com/maps?q=1,+Rizal+St.+Galicia+3+Mendez,+Cavite&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        style="width: 100%; height: 350px; border: 3px solid #4a4a4a; border-radius: 8px;">
+                </iframe>
+            </div>
+
+        </div>
+
+        <div class="form-container" style="padding: 25px; border-radius: 10px; background-color: #2a2a4a; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 1px solid #4a4a4a;">
+            
+            <h2 style="color: #FFFFFF; margin-bottom: 20px; border-bottom: 2px solid #4a4a4a; padding-bottom: 10px;">Leave Your Contact Info & Message</h2>
+            
+            <input type="text" id="name" placeholder="Enter Name..." style="width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #555; border-radius: 6px; background-color: #444; color: #f0f0f0;" />
+            <input type="email" id="email" placeholder="Enter Email..." style="width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #555; border-radius: 6px; background-color: #444; color: #f0f0f0;" />
+            <input type="text" id="number" placeholder="Enter Contact Number..." style="width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #555; border-radius: 6px; background-color: #444; color: #f0f0f0;" />
+            <input type="text" id="address" placeholder="Enter Address..." style="width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #555; border-radius: 6px; background-color: #444; color: #f0f0f0;" />
+            <textarea id="message" placeholder="Write a special message for Byron..." rows="4" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #555; border-radius: 6px; background-color: #444; color: #f0f0f0;"></textarea>
+            
+            <br />
+            
+            <button onclick="addEntry()" style="padding: 10px 18px; margin-right: 15px; background-color: #555555; color: white; border: none; border-radius: 6px; cursor: pointer;">Add Entry (Local)</button>
+            <button onclick="clearAll()" style="padding: 10px 18px; background-color: #4a4a4a; color: white; border: none; border-radius: 6px; cursor: pointer;">Clear All</button>
+        </div>
+
+        <div class="table-container" style="padding: 25px; border-radius: 10px; background-color: #2a2a4a; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 1px solid #4a4a4a;">
+
+            <h2 style="color: #FFFFFF; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #4a4a4a; padding-bottom: 10px;">Stored Contacts Table</h2>
+            
+            <style>
+                #dataTable th, #dataTable td {
+                    border: 1px solid #4a4a4a;
+                    padding: 10px;
+                    text-align: left;
+                    color: #f0f0f0; 
+                }
+                #dataTable thead th {
+                    background-color: #4a4a4a;
+                    color: #fff;
+                }
+                #dataTable tbody tr:nth-child(even) {
+                    background-color: #383858;
+                }
+                #dataTable tbody tr:nth-child(odd) {
+                    background-color: #333355;
+                }
+                .action-button {
+                    padding: 5px 10px;
+                    margin: 2px;
+                    background-color: #555555; /* Neutral button color */
+                    color: white;
+                    border: none;
+                    border-radius: 4px;
+                    cursor: pointer;
+                }
+            </style>
+            
+            <table id="dataTable" style="width: 100%; margin-top: 15px; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Number</th>
+                        <th>Address</th>
+                        <th>Message</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function addEntry() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const number = document.getElementById("number").value;
+        const address = document.getElementById("address").value;
+        const message = document.getElementById("message").value;
+
+        if (!name || !email || !number || !address || !message) {
+            alert("Please fill out all fields.");
+            return;
+        }
+
+        const table = document.getElementById("dataTable").getElementsByTagName("tbody")[0];
+        const row = table.insertRow();
+        row.innerHTML = `
+            <td>${name}</td>
+            <td>${email}</td>
+            <td>${number}</td>
+            <td>${address}</td>
+            <td>${message}</td>
+            <td>
+                <button onclick="editRow(this)" class="action-button">Edit</button>
+                <button onclick="deleteRow(this)" class="action-button">Delete</button>
+            </td>
+        `;
+
+        clearAll();
+    }
+
+    function editRow(button) {
+        const row = button.closest("tr");
+        const cells = row.getElementsByTagName("td");
+        document.getElementById("name").value = cells[0].textContent;
+        document.getElementById("email").value = cells[1].textContent;
+        document.getElementById("number").value = cells[2].textContent;
+        document.getElementById("address").value = cells[3].textContent;
+        document.getElementById("message").value = cells[4].textContent;
+        row.remove();
+    }
+
+    function deleteRow(button) {
+        button.closest("tr").remove();
+    }
+
+    function clearAll() {
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("number").value = "";
+        document.getElementById("address").value = "";
+        document.getElementById("message").value = "";
+    }
+</script>
+{% endblock content %}
